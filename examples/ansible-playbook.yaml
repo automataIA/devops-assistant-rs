@@ -1,0 +1,75 @@
+---
+- name: Deploy application
+  hosts: webservers
+  become: true
+  become_user: root
+
+  vars:
+    app_version: "1.2.3"
+    app_port: 8080
+    deploy_dir: /opt/myapp
+
+  pre_tasks:
+    - name: Check if app is already installed
+      stat:
+        path: "{{ deploy_dir }}/app"
+      register: app_stat
+
+  tasks:
+    - name: Create deploy directory
+      file:
+        path: "{{ deploy_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Download application artifact
+      get_url:
+        url: "https://releases.example.com/myapp/{{ app_version }}/app.tar.gz"
+        dest: "/tmp/app-{{ app_version }}.tar.gz"
+        mode: '0644'
+      notify: Extract application
+
+    - name: Copy configuration file
+      template:
+        src: templates/config.yml.j2
+        dest: "{{ deploy_dir }}/config.yml"
+        mode: '0644'
+        owner: appuser
+        group: appgroup
+      notify: Restart application
+
+    - name: Ensure application service is running
+      systemd:
+        name: myapp
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Extract application
+      unarchive:
+        src: "/tmp/app-{{ app_version }}.tar.gz"
+        dest: "{{ deploy_dir }}"
+        remote_src: true
+
+    - name: Restart application
+      systemd:
+        name: myapp
+        state: restarted
+
+- name: Configure load balancer
+  hosts: loadbalancers
+  become: true
+
+  tasks:
+    - name: Update nginx upstream
+      template:
+        src: templates/upstream.conf.j2
+        dest: /etc/nginx/conf.d/upstream.conf
+        mode: '0644'
+      notify: Reload nginx
+
+  handlers:
+    - name: Reload nginx
+      systemd:
+        name: nginx
+        state: reloaded

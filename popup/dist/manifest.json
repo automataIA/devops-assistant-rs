@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "SRE DevOps Assistant",
+  "version": "0.1.0",
+  "description": "AI-powered SRE/DevOps copilot — YAML validation, log analysis, doc search",
+  "action": {},
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel", "declarativeNetRequest", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ollama-cors",
+        "enabled": true,
+        "path": "ollama-rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "icons": {}
+}

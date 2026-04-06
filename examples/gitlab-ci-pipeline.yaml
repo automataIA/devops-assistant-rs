@@ -1,0 +1,47 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+
+build:
+  stage: build
+  image: docker:24
+  script:
+    - docker build -t $DOCKER_IMAGE .
+    - docker push $DOCKER_IMAGE
+  only:
+    - main
+    - merge_requests
+
+test:unit:
+  stage: test
+  image: node:20-alpine
+  needs: [build]
+  script:
+    - npm ci
+    - npm run test:unit
+  coverage: '/Coverage: \d+\.\d+%/'
+
+test:integration:
+  stage: test
+  image: node:20-alpine
+  needs: [build]
+  services:
+    - postgres:15
+  script:
+    - npm ci
+    - npm run test:integration
+
+deploy:staging:
+  stage: deploy
+  needs: [test:unit, test:integration]
+  script:
+    - kubectl apply -f k8s/staging/
+  environment:
+    name: staging
+    url: https://staging.myapp.io
+  only:
+    - main

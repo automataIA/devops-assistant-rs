@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/*
+  STRATEGIC: Explicit pointing to Rust sources.
+  The Oxide engine doesn't scan .rs files automatically in Rust workspaces —
+  the @source directive bypasses the heuristic and forces recursive scanning.
+*/
+@source "../src";
+
+/* DaisyUI 5 — SRE theme: dark by default, light as alternative */
+@plugin "daisyui" {
+  themes: dark --default, light;
+}
+
+/* Custom: body fills the entire sidebar, no fixed dimensions */
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Monospace font for YAML editor */
+.yaml-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Spinner rotation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin 1s linear infinite;
+}

@@ -1,0 +1,16 @@
+[workspace]
+members = [
+    "shared",
+    "popup",
+    "content",
+    "devops-models",
+    "devops-validate",
+    "devops-toolkit",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = 'z'
+lto = true
+codegen-units = 1
+panic = "abort"

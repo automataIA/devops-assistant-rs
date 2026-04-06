@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind CSS v4 + DaisyUI 5 — compiled by build hook before Trunk -->
+  
+  <link rel="stylesheet" href="/tailwind.css" />
+  <link rel="icon" href="/favicon.ico" integrity="sha384-YobgLXwtz0GhXVUTHml49p32guapVFlEG8UpQdDVN3kekOqkQi+qSXEpwp+yM4BW"/>
+
+  <!-- Copy manifest.json and DNR rules to dist/ for Chrome extension -->
+  
+  
+
+  <!-- JS bridge files (external — no inline scripts allowed in Chrome MV3) -->
+  
+  <!-- Lucide icons bundle (built from js/icons.js via esbuild in pre_build hook) -->
+  
+
+  <!-- WASM compilation with optimizations and weak references -->
+  
+<script type="module">
+import init, * as bindings from '/sre-agents-popup.js';
+const wasm = await init({ module_or_path: '/sre-agents-popup_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="/sre-agents-popup.js" crossorigin="anonymous" integrity="sha384-pmy51aSG0EQvTVjmQrUJHOzpSscssZcTw4EpbnX4u6A+9wRzN7ULaehZhSNEU63w"><link rel="preload" href="/sre-agents-popup_bg.wasm" crossorigin="anonymous" integrity="sha384-UyJfy7KW01FGRmHZur7m1GiSv4j/ZnloE8fh9JeTq37guNqnIzoz0m/NEcIWP4vq" as="fetch" type="application/wasm"></head>
+
+<body>
+  <script src="/bridge.js"></script>
+  <script src="/icons.js"></script>
+</body>
+
+</html>

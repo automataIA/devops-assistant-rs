@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind CSS v4 + DaisyUI 5 — compiled by build hook before Trunk -->
+  <link data-trunk rel="copy-file" href="dist/tailwind.css" />
+  <link rel="stylesheet" href="/tailwind.css" />
+  <link data-trunk rel="icon" href="public/favicon.ico" />
+
+  <!-- Copy manifest.json and DNR rules to dist/ for Chrome extension -->
+  <link data-trunk rel="copy-file" href="manifest.json" />
+  <link data-trunk rel="copy-file" href="ollama-rules.json" />
+
+  <!-- JS bridge files (external — no inline scripts allowed in Chrome MV3) -->
+  <link data-trunk rel="copy-file" href="../js/bridge.js" />
+  <!-- Lucide icons bundle (built from js/icons.js via esbuild in pre_build hook) -->
+  <link data-trunk rel="copy-file" href="dist/icons.js" />
+
+  <!-- WASM compilation with optimizations and weak references -->
+  <link data-trunk rel="rust" />
+</head>
+
+<body>
+  <script src="/bridge.js"></script>
+  <script src="/icons.js"></script>
+</body>
+
+</html>

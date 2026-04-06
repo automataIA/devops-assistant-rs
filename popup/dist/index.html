@@ -20,18 +20,8 @@
 
   <!-- WASM compilation with optimizations and weak references -->
   
-<script type="module">
-import init, * as bindings from '/sre-agents-popup.js';
-const wasm = await init({ module_or_path: '/sre-agents-popup_bg.wasm' });
-
-
-window.wasmBindings = bindings;
-
-
-dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
-
-</script>
-<link rel="modulepreload" href="/sre-agents-popup.js" crossorigin="anonymous" integrity="sha384-pmy51aSG0EQvTVjmQrUJHOzpSscssZcTw4EpbnX4u6A+9wRzN7ULaehZhSNEU63w"><link rel="preload" href="/sre-agents-popup_bg.wasm" crossorigin="anonymous" integrity="sha384-UyJfy7KW01FGRmHZur7m1GiSv4j/ZnloE8fh9JeTq37guNqnIzoz0m/NEcIWP4vq" as="fetch" type="application/wasm"></head>
+<script type="module" src="/wasm-init.js"></script>
+<link rel="modulepreload" href="/sre-agents-popup.js" crossorigin="anonymous" integrity="sha384-JiZnWL6SgsixNxywkWsoT2VEY7cxxK43zUnuy998PGVaZdtgUlhgceoZWkJaw5f7"><link rel="preload" href="/sre-agents-popup_bg.wasm" crossorigin="anonymous" integrity="sha384-xepdhc6MMVGHtTuNh60E8GODUkLYpFY0F6uaui/qWkEr+jiq3kDKonrEIslOdgY6" as="fetch" type="application/wasm"></head>
 
 <body>
   <script src="/bridge.js"></script>

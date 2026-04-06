@@ -5,12 +5,17 @@ edition = "2024"
 rust-version = "1.85"
 description = "All-in-one DevOps toolkit: typed serde models for Kubernetes, Docker Compose, GitLab CI, GitHub Actions, Prometheus, Helm, Ansible + offline YAML validation and auto-repair."
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/your-org/devops-toolkit"
-homepage = "https://github.com/your-org/devops-toolkit"
+repository = "https://github.com/automataIA/devops-assistant-rs"
+homepage = "https://github.com/automataIA/devops-assistant-rs"
 documentation = "https://docs.rs/devops-toolkit"
 readme = "README.md"
 keywords = ["devops", "kubernetes", "yaml", "validation", "sre"]
-categories = ["parsing", "config", "development-tools", "command-line-utilities"]
+categories = [
+    "parsing",
+    "config",
+    "development-tools",
+    "command-line-utilities",
+]
 include = ["src/**/*", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]
 
 [dependencies]
